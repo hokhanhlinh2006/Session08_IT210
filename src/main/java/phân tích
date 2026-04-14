@@ -1,0 +1,17 @@
+Phần 1 - Phân tích logic: Hãy giải thích ngắn gọn tại sao đoạn code trên lại gây ra 2 lỗi:
+(1) Lọt khoảng trắng vào Database và
+(2) Không chặn được request từ Postman gây lỗi 500?
+
+(1) Lọt khoảng trắng vào Database
+Đang dùng @NotNull → chỉ chặn giá trị null
+Không chặn chuỗi rỗng "" hoặc chuỗi toàn khoảng trắng " "
+User nhập dấu cách → vẫn pass validation
+→ Dữ liệu " " được lưu xuống DB → gây lỗi nghiệp vụ
+(2) Không chặn được request từ Postman → lỗi 500
+Controller không dùng @Valid → validation không được kích hoạt
+Request từ Postman bypass Frontend → gửi dữ liệu sai trực tiếp
+Dữ liệu không hợp lệ đi vào logic xử lý (service/DB)
+Có thể gây:
+NullPointerException
+Lỗi khi lưu DB
+→ Server trả về 500 Internal Server Error thay vì chặn từ đầu
